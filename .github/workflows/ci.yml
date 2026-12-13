@@ -1,0 +1,28 @@
+name: AttoLang C++20 Compiler CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake (Ninja)
+        run: cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DATTO_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Run C++ Compiler Tests
+        run: ctest --test-dir build --output-on-failure -C Release
+      - name: Smoke Test Example .atto Files
+        shell: bash
+        run: |
+          ./build/compiler/attoc --check examples/hello.atto
+          ./build/compiler/attoc --check examples/fibonacci.atto

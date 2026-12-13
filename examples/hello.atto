@@ -1,0 +1,6 @@
+app "HelloAtto"
+
+fn main() -> Void {
+    let name: String = "AttoLang"
+    print("Welcome to " + name)
+}

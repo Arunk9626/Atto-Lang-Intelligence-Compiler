@@ -1,0 +1,19 @@
+app "GeometryModel"
+
+import std.math
+
+struct Point2D {
+    x: Float = 0.0
+    y: Float = 0.0
+
+    fn distanceSq(other: Point2D) -> Float {
+        let dx: Float = x - other.x
+        let dy: Float = y - other.y
+        return dx * dx + dy * dy
+    }
+}
+
+fn main() -> Void {
+    let origin: Point2D = Point2D(0.0, 0.0)
+    print(origin.x)
+}
