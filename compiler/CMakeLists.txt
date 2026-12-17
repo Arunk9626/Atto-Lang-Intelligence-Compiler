@@ -49,4 +49,7 @@ if(ATTO_BUILD_TESTS)
     target_compile_definitions(atto_tests PRIVATE ATTO_USE_GTEST=1)
   endif()
   add_test(NAME AttoCompilerTests COMMAND atto_tests)
+  set_tests_properties(AttoCompilerTests PROPERTIES
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+  )
 endif()
